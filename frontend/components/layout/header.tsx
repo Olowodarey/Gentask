@@ -13,9 +13,6 @@ import { cn } from "@/lib/utils/cn";
 const navigation = [
   { name: "Explore", href: "/explore" },
   { name: "Batches", href: "/batches" },
-  { name: "Campaigns", href: "/campaigns" },
-  { name: "Leaderboard", href: "/leaderboard" },
-  { name: "Dashboard", href: "/dashboard" },
 ];
 
 export function Header() {
