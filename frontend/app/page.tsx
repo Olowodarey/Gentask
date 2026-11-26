@@ -654,7 +654,7 @@ export default function HomePage() {
             </div>
             <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {featuredBatches.map((batch) => (
-                <Link key={batch.id} href={`/explore/${batch.id}`}>
+                <Link key={batch.id} href="/explore">
                   <Card className="group h-full transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg">
                     <CardHeader>
                       <div className="flex items-center justify-between">

@@ -21,6 +21,10 @@ export const NETWORK_LABEL: Record<GenLayerNetwork, string> = {
 
 export const REVIEW_BATCH_ADDRESS = process.env.NEXT_PUBLIC_REVIEWBATCH_ADDRESS ?? "";
 
+// A live, judged reference batch on studionet (gentask-demo, 3 PRs, winner PR #1).
+// Used as the "try the live contract" entry point for reviewers.
+export const DEMO_BATCH_ADDRESS = "0xA3E7C137d0A8409bFbE7c11EafeCD5e5897eAc83";
+
 const BURNER_KEY_STORAGE = "gentask-burner-key";
 
 function getBurnerKey(): `0x${string}` {

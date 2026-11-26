@@ -69,6 +69,11 @@ function BatchDetail({ params }: { params: PageProps<"/batches/[address]">["para
 
   const load = useCallback(async () => {
     setError(null);
+    if (!/^0x[0-9a-fA-F]{40}$/.test(address)) {
+      setError("Not a valid batch address. A batch is a deployed contract — open one from Explore or deploy your own.");
+      setLoading(false);
+      return;
+    }
     try {
       const i = await reviewBatchContract.getBatchInfo(address);
       setInfo(i);

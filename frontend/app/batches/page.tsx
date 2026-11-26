@@ -9,11 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { fadeInUp, staggerContainer } from "@/lib/utils/animation";
 import { listBatches, type RegisteredBatch } from "@/lib/genlayer/batch-registry";
-import { NETWORK_LABEL, NETWORK } from "@/lib/genlayer/client";
+import { NETWORK_LABEL, NETWORK, DEMO_BATCH_ADDRESS } from "@/lib/genlayer/client";
 import { formatAddress } from "@/lib/utils/format";
 import { Plus, ArrowRight, FlaskConical } from "lucide-react";
 
-const DEMO_ADDRESS = "0x2f16499eD158BDb053A34ADe7dA5208c113d6e9c";
+const DEMO_ADDRESS = DEMO_BATCH_ADDRESS;
 
 export default function BatchesPage() {
   const router = useRouter();
