@@ -18,10 +18,10 @@ Prompt-injection is defended at both ends: diffs are wrapped in untrusted-data m
 
 | Path | What it is |
 |---|---|
-| `contracts/ReviewBatch.py` | The GenLayer intelligent contract — one deployed instance per batch |
-| `contracts/tests/` | 33 pytest tests that run the real contract against a fake `genlayer` module and fake GitHub |
+| `contracts/ReviewBatch.py` | The GenLayer intelligent contract — one deployed instance per review batch |
+| `contracts/BatchRegistry.py` | Shared GenLayer contract that indexes deployed batches so they're discoverable on-chain |
+| `contracts/tests/` | 47 pytest tests that run the real contracts against a fake `genlayer` module and fake GitHub |
 | `frontend/` | Next.js 16 app (TypeScript strict, Tailwind v4) with a `genlayer-js` connection layer |
-
 
 ## Deployment
 
@@ -73,12 +73,13 @@ Or open **`/batches`** and hit "Try the live contract" to read the already-deplo
 
 **Working now:**
 
-- **Contract** — full lifecycle (`add_pr` → `lock` → `run_gates` → `judge` → `get_payout_plan`), 33 passing tests, **deployed and driven end-to-end on GenLayer studionet** (address above).
+- **`ReviewBatch` contract** — full lifecycle (`add_pr` → `lock` → `run_gates` → `judge` → `get_payout_plan`), **deployed and driven end-to-end on GenLayer studionet** (address above).
+- **`BatchRegistry` contract** — a shared on-chain index of deployed batches (`register` / `get_batches`), so every batch is discoverable by anyone instead of only in the deployer's browser. 47 tests pass across both contracts.
 - **GenLayer connection layer** (`frontend/lib/genlayer/`, `frontend/lib/services/review-batch-contract.ts`) — typed wrapper over every contract method, including `deploy()`, on a persistent burner account.
 - **Functional wallet** — Connect Wallet discovers **any injected EVM wallet** (MetaMask, OKX, Rabby, Coinbase… via EIP-6963), adds/switches to the GenLayer network, and signs via the wallet's provider. Falls back to a persistent in-browser **burner account** so reviewers need zero setup. Reads live on-chain GEN balance, with copy-address and disconnect.
 - **Frontend shell** — landing, explore, and sign-in pages on the mock service layer; unbuilt routes render a branded "coming soon" page instead of a raw 404.
 
-**Next:** a `BatchRegistry` factory contract so batches are discoverable on-chain (the UI currently tracks deployed addresses in localStorage) → Bradbury testnet deployment (blocked only by GenLayer's public testnet deploy endpoint). Later: GenLayer built-in appeals, bridged escrow payouts, sponsor campaigns.
+**Next:** deploy `BatchRegistry` to studionet and wire Explore to it → Bradbury testnet deployment (blocked only by GenLayer's public testnet deploy endpoint). Later: GenLayer built-in appeals, bridged escrow payouts, sponsor campaigns.
 
 ## License
 
