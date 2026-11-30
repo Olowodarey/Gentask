@@ -174,6 +174,15 @@ export default function CreateBatchPage() {
                 onChange={(e) => setRewardPool(e.target.value)}
                 className="font-mono"
               />
+              {Number(rewardPool) > 0 && (
+                <p className="text-xs text-muted-foreground">
+                  ={" "}
+                  <span className="font-mono text-foreground">
+                    {Number(rewardPool).toLocaleString("en-US")}
+                  </span>{" "}
+                  base units
+                </p>
+              )}
               <div className="flex flex-wrap gap-2">
                 {PAYOUT_MODES.map((m) => (
                   <button

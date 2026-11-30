@@ -354,18 +354,14 @@ export default function HomePage() {
       <section className="border-b border-border/40 bg-accent/5 py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mb-10 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-aqua" />
-            </span>
-            Happening on Gentask right now
+            Built into every review batch
           </div>
           <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
             {[
-              { label: "Review batches", value: 247, prefix: "" },
-              { label: "Paid to contributors", value: 1847000, prefix: "$" },
-              { label: "Active contributors", value: 892, prefix: "" },
-              { label: "Avg review time", value: 18, suffix: "h" },
+              { label: "Objective gates per PR", value: 6, prefix: "" },
+              { label: "Max PRs per batch", value: 15, prefix: "" },
+              { label: "Payout modes", value: 2, prefix: "" },
+              { label: "Decided on-chain", value: 100, suffix: "%" },
             ].map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="text-3xl font-bold sm:text-4xl">
@@ -646,10 +642,11 @@ export default function HomePage() {
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Open review batches
+                What a review batch looks like
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                High-value batches being judged right now.
+                Illustrative examples. See the real, on-chain judged batch on{" "}
+                <Link href="/explore" className="text-primary hover:underline">Explore</Link>.
               </p>
             </div>
             <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

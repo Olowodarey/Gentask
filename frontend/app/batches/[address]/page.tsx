@@ -39,6 +39,15 @@ const STATUS_STYLE: Record<string, string> = {
   "no-winner": "bg-destructive/15 text-destructive",
 };
 
+// Reward amounts are stored on-chain as opaque base units of the reward token.
+function fmtUnits(v: string | number): string {
+  try {
+    return `${BigInt(v).toLocaleString("en-US")} base units`;
+  } catch {
+    return `${v} base units`;
+  }
+}
+
 function Spinner() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
@@ -149,7 +158,7 @@ function BatchDetail({ params }: { params: PageProps<"/batches/[address]">["para
         <p className="mt-1 font-mono text-xs text-muted-foreground">{address}</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
           <span>Maintainer <span className="font-mono text-foreground">{formatAddress(info.maintainer)}</span></span>
-          <span>Reward <span className="text-foreground">{info.reward_pool}</span></span>
+          <span>Reward <span className="text-foreground">{fmtUnits(info.reward_pool)}</span></span>
           <span>Payout <span className="text-foreground">{info.payout_mode}</span></span>
         </div>
       </div>
@@ -316,7 +325,7 @@ function BatchDetail({ params }: { params: PageProps<"/batches/[address]">["para
                   <Badge className="mr-2">#{p.rank}</Badge>
                   PR #{p.pr_number} · @{p.author}
                 </span>
-                <span className="font-mono">{p.amount}</span>
+                <span className="font-mono">{fmtUnits(p.amount)}</span>
               </div>
             ))}
           </CardContent>
