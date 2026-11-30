@@ -16,6 +16,7 @@ import {
 import { fadeInUp, staggerContainer } from "@/lib/utils/animation";
 import { RUBRIC_TEMPLATES } from "@/lib/constants/chains";
 import { reviewBatchContract } from "@/lib/services/review-batch-contract";
+import { batchRegistryContract } from "@/lib/services/batch-registry-contract";
 import { getContractSource } from "@/lib/genlayer/contract-source";
 import { rememberBatch } from "@/lib/genlayer/batch-registry";
 import { NETWORK_LABEL, NETWORK } from "@/lib/genlayer/client";
@@ -79,6 +80,8 @@ export default function CreateBatchPage() {
       });
       if (!contractAddress) throw new Error("Deployed, but could not read the contract address.");
       rememberBatch(contractAddress, normalizedRepo);
+      // Best-effort: register on-chain so others can discover it. Never blocks the flow.
+      void batchRegistryContract.register(contractAddress, normalizedRepo).catch(() => {});
       toast.success("Batch deployed!", { id: t });
       router.push(`/batches/${contractAddress}`);
     } catch (e) {

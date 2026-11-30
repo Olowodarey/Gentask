@@ -25,6 +25,11 @@ export const REVIEW_BATCH_ADDRESS = process.env.NEXT_PUBLIC_REVIEWBATCH_ADDRESS 
 // Used as the "try the live contract" entry point for reviewers.
 export const DEMO_BATCH_ADDRESS = "0xA3E7C137d0A8409bFbE7c11EafeCD5e5897eAc83";
 
+// Shared on-chain BatchRegistry (contracts/BatchRegistry.py) — the discovery
+// index of deployed batches. Set via env once deployed; empty = UI falls back
+// to the per-browser local registry.
+export const BATCH_REGISTRY_ADDRESS = process.env.NEXT_PUBLIC_BATCHREGISTRY_ADDRESS ?? "";
+
 const BURNER_KEY_STORAGE = "gentask-burner-key";
 
 function getBurnerKey(): `0x${string}` {

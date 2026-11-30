@@ -8,18 +8,38 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { staggerContainer, fadeInUp } from "@/lib/utils/animation";
-import { listBatches, type RegisteredBatch } from "@/lib/genlayer/batch-registry";
+import { listBatches } from "@/lib/genlayer/batch-registry";
+import { batchRegistryContract } from "@/lib/services/batch-registry-contract";
 import { DEMO_BATCH_ADDRESS, NETWORK_LABEL, NETWORK } from "@/lib/genlayer/client";
 import { formatAddress } from "@/lib/utils/format";
 import { Plus, ArrowRight, Trophy, Code2 } from "lucide-react";
 
+type BatchRow = { address: string; repo: string; onchain: boolean };
+
 export default function ExplorePage() {
   const router = useRouter();
-  const [batches, setBatches] = useState<RegisteredBatch[]>([]);
+  const [batches, setBatches] = useState<BatchRow[]>([]);
   const [addr, setAddr] = useState("");
 
   useEffect(() => {
-    setBatches(listBatches());
+    // Local (this browser) batches, shown immediately.
+    const local: BatchRow[] = listBatches().map((b) => ({
+      address: b.address,
+      repo: b.repo,
+      onchain: false,
+    }));
+    setBatches(local);
+
+    // Then merge in on-chain registry batches (discoverable by everyone).
+    void batchRegistryContract.getBatches().then((rows) => {
+      if (rows.length === 0) return;
+      const byAddr = new Map<string, BatchRow>();
+      for (const b of local) byAddr.set(b.address.toLowerCase(), b);
+      for (const r of rows) {
+        byAddr.set(r.address.toLowerCase(), { address: r.address, repo: r.repo, onchain: true });
+      }
+      setBatches([...byAddr.values()]);
+    });
   }, []);
 
   const open = () => {
@@ -91,9 +111,9 @@ export default function ExplorePage() {
           </Button>
         </motion.div>
 
-        {/* Batches this browser has deployed */}
+        {/* Batches — discovered on-chain via the registry, plus this browser's */}
         <motion.div variants={fadeInUp} className="mt-8">
-          <h2 className="mb-3 text-sm font-medium text-muted-foreground">Your deployed batches</h2>
+          <h2 className="mb-3 text-sm font-medium text-muted-foreground">Batches</h2>
           {batches.length === 0 ? (
             <div className="rounded-lg border border-dashed border-border p-10 text-center">
               <Code2 className="mx-auto mb-3 h-6 w-6 text-muted-foreground" />
@@ -108,7 +128,14 @@ export default function ExplorePage() {
                   <Card className="transition-colors hover:border-primary/50">
                     <CardContent className="flex items-center justify-between py-4">
                       <div>
-                        <p className="font-mono font-medium">{b.repo}</p>
+                        <div className="flex items-center gap-2">
+                          <p className="font-mono font-medium">{b.repo}</p>
+                          {b.onchain && (
+                            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                              on-chain
+                            </span>
+                          )}
+                        </div>
                         <p className="font-mono text-xs text-muted-foreground">
                           {formatAddress(b.address)}
                         </p>
